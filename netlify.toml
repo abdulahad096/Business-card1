@@ -1,0 +1,17 @@
+# Plain static site (HTML + CSS + image) — no framework, package manager or build step.
+[build]
+  publish = "."
+  command = ""
+
+# The site has no index.html; serve the business card page at the root URL.
+[[redirects]]
+  from = "/"
+  to = "/design-business.html"
+  status = 200
+
+# The page references its assets under ./design-business_files/, but the files
+# live at the repository root. Map those URLs to the root files.
+[[redirects]]
+  from = "/design-business_files/*"
+  to = "/:splat"
+  status = 200
